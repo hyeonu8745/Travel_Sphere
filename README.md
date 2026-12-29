@@ -2,6 +2,8 @@
 
 > 지도에서 여행 코스를 짜고, 같은 서버로 연결된 웹과 앱에서 실시간으로 대화하는 여행 커뮤니티입니다. AWS EC2에 직접 배포했고, 지금은 Docker Compose로 다시 띄울 수 있습니다.
 
+**포트폴리오 PDF:** [Travel Sphere 포트폴리오 보기](https://drive.google.com/file/d/1aZzBDxMfVpkDcgtCaGSQ6Lq-m5SLxGck/view?usp=sharing) (AWS 배포·문제 해결·Docker 구성·장애 시험, 16장)
+
 | 여행 코스 (EC2에 배포한 화면) | Android 앱 |
 |---|---|
 | ![여행 코스 화면](docs/images/web-course.png) | ![Android 앱 화면](docs/images/app.png) |
@@ -50,7 +52,7 @@
 |---|---|
 | API | 실제 MySQL에 연결한 통합 테스트 17개. 로그인, 권한, 채팅, 여행 저장 취소, 업로드 |
 | 배포 | Docker Compose로 띄운 뒤 회원가입, 채팅 연결, 사진 올리기 |
-| 장애 | API를 끄면 자동으로 다시 켜지는지 확인 (2초 안에 복구) |
+| 장애 | API와 MySQL을 꺼서 스스로 회복하는지 확인 (API 2초 안, MySQL 약 4초) |
 | 데이터 | 컨테이너를 모두 지우고 다시 만들어도 계정과 사진이 남는지 확인 |
 
 ## 데이터베이스
