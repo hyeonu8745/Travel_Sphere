@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#0f172a}#c{position:relative;width:1360px;height:905px}
+.t{position:absolute;width:265px;border:1.5px solid var(--c);border-radius:10px;overflow:hidden;background:#fff}.t h3{margin:0;padding:9px 14px;background:var(--c);color:#fff;font-size:17px}.t h3 span{font-weight:500;font-size:14px;opacity:.92;margin-left:6px}
+.r{display:flex;align-items:center;height:30px;padding:0 12px;border-top:1px solid #eef2f7;font-size:14.5px}.r i{font-style:normal;color:#64748b;margin-left:auto;font-size:13px}
+.k{font-size:11px;font-weight:700;border-radius:4px;padding:2px 5px;margin-right:7px}.pk{background:#fef3c7;color:#92400e}.fk{background:#dbeafe;color:#1d4ed8}.uq{background:#fce7f3;color:#9d174d;margin:0 0 0 7px}
+svg{position:absolute;inset:0}.l{position:absolute;background:#fff;font-size:14px;color:#334155;padding:1px 7px;transform:translate(-50%,-50%)}
+.g{position:absolute;left:40px;top:868px;font-size:14px;color:#475569;display:flex;gap:26px}.g b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+</style><div id="c"><svg width="1360" height="905" fill="none" stroke="#64748b" stroke-width="1.8" id="s"></svg></div><script>
+const P='#2563eb',R='#059669',U='#7c3aed';
+const T={trips:[40,40,P,'여행',['trip_id|PK','user_id|FK','title','start_date','end_date','image_url','view_count']],
+trip_days:[40,360,P,'일차',['day_id|PK','trip_id|FK','day_index||1, 2, 3 …','trip_date']],
+day_stops:[40,590,P,'장소',['stop_id|PK','day_id|FK','stop_order','location_name','latitude','longitude','memo']],
+user:[480,40,U,'회원',['user_id|PK','username|||UQ','email|||UQ','nickname|||UQ','password||bcrypt','role||USER · ADMIN','status||정상 · 정지']],
+post:[480,420,R,'글',['post_id|PK','user_id|FK','board_id|FK','title','content','image_url','view_count']],
+comment:[800,690,R,'댓글',['comment_id|PK','post_id|FK','user_id|FK','content']],
+board:[480,745,R,'게시판',['board_id|PK','board_name|||UQ']],
+chatroommember:[1065,40,P,'채팅방 참여자',['room_id|PK','user_id|PK']],
+chatroom:[1065,240,P,'채팅방',['room_id|PK','room_name','creator_id']],
+message:[1065,470,P,'메시지',['message_id|PK','room_id|FK','user_id|FK','content','created_at']]};
+const c=document.getElementById('c');for(const n in T){const[x,y,k,ko,f]=T[n];c.insertAdjacentHTML('beforeend',`<div class="t" style="left:${x}px;top:${y}px;--c:${k}"><h3>${n}<span>${ko}</span></h3>${f.map(r=>{const[a,b,d,u]=r.split('|');return`<div class="r">${b?`<span class="k ${b.toLowerCase()}">${b}</span>`:''}${a}${u?'<span class="k uq">UQ</span>':''}<i>${d||''}</i></div>`}).join('')}</div>`)}
+const S=document.getElementById('s');let h='';
+// end marks: d = direction the line leaves the table (r,l,u,d); m=one|many|zero-one
+function mark(x,y,d,m){const v={r:[1,0],l:[-1,0],d:[0,1],u:[0,-1]}[d],[a,b]=v,p=(i,j)=>`${x+a*i-b*j} ${y+b*i+a*j}`;
+if(m=='one')return`<path d="M${p(9,-8)}L${p(9,8)}M${p(15,-8)}L${p(15,8)}"/>`;
+if(m=='many')return`<path d="M${p(0,-8)}L${p(14,0)}L${p(0,8)}"/><circle cx="${x+a*20}" cy="${y+b*20}" r="5" fill="#fff"/>`;
+return`<path d="M${p(9,-8)}L${p(9,8)}"/><circle cx="${x+a*20}" cy="${y+b*20}" r="5" fill="#fff"/>`}
+function line(d,a,b,l){h+=`<path d="${d}"/>`+mark(...a)+mark(...b);c.insertAdjacentHTML('beforeend',`<div class="l" style="left:${l[0]}px;top:${l[1]}px">${l[2]}</div>`)}
+line('M480 96H305',[480,96,'l','one'],[305,96,'r','many'],[392,74,'계획']);
+line('M172 288V360',[172,288,'d','one'],[172,360,'u','many'],[172,324,'일차']);
+line('M172 518V590',[172,518,'d','one'],[172,590,'u','many'],[172,554,'방문']);
+line('M612 288V420',[612,288,'d','one'],[612,420,'u','many'],[612,354,'작성']);
+line('M612 745V670',[612,745,'u','one'],[612,670,'d','many'],[585,708,'']);
+line('M745 640H772V746H800',[745,640,'r','one'],[800,746,'l','many'],[772,695,'댓글']);
+line('M745 240H930V690',[745,240,'r','one'],[930,690,'u','many'],[930,440,'작성']);
+line('M745 96H1065',[745,96,'r','one'],[1065,96,'l','many'],[905,96,'참여']);
+line('M745 180H1010V540H1065',[745,180,'r','one'],[1065,540,'l','many'],[1010,330,'전송']);
+line('M1197 240V138',[1197,240,'u','one'],[1197,138,'d','many'],[1197,189,'참여자']);
+line('M1197 368V470',[1197,368,'d','one'],[1197,470,'u','many'],[1197,419,'대화']);
+S.innerHTML=h;c.insertAdjacentHTML('beforeend',`<div class="g"><span><b style="background:${P}"></b>여행·채팅</span><span><b style="background:${R}"></b>커뮤니티</span><span><b style="background:${U}"></b>회원</span><span><span class="k pk">PK</span>기본 키</span><span><span class="k fk">FK</span>외래 키</span><span><span class="k uq" style="margin:0 7px 0 0">UQ</span>중복 불가</span></div>`);
+</script>
